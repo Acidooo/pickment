@@ -1,8 +1,8 @@
-Pickment 0.2.0: color editor with live preview.
+Pickment 0.3.0: apply your colors to the whole system.
 
-- Pick an accent color with a hue slider or swatches (first swatch is your current wallpaper color)
-- All 8 Android palette styles, background saturation, light/dark preview
-- Live Material 3 preview of buttons, cards, chips, switches and the generated tonal palettes
-- Version number shown in the app's top bar
+- "Apply to system" writes your accent color and palette style to Android's own Material You setting, so the system recolors (needs the one-time WRITE_SECURE_SETTINGS grant)
+- "Use wallpaper" hands colors back to the wallpaper
+- If the permission is missing, the app shows the ADB command with a Copy button
+- Each control is tagged "Applies system-wide" or "Preview only" (background saturation and dark preview are preview-only for now)
 
-Nothing is applied to the system yet. Debug-signed APK.
+Debug-signed APK.

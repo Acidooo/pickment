@@ -16,4 +16,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent { EditorScreen(editor) }
     }
+
+    override fun onResume() {
+        super.onResume()
+        // The permission is granted from outside (ADB/Shizuku), so pick it up when the user returns.
+        editor.refreshPermission()
+    }
 }

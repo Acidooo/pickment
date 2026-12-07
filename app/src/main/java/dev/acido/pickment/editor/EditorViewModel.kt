@@ -11,6 +11,7 @@ import com.materialkolor.hct.Hct
 import dev.acido.pickment.color.ColorConfig
 import dev.acido.pickment.color.PaletteStyle
 import dev.acido.pickment.color.generateColors
+import dev.acido.pickment.system.SystemTheme
 
 class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
@@ -56,5 +57,35 @@ class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
     fun reset() {
         config = ColorConfig(seed = systemSeed, dark = config.dark)
+    }
+
+    /** Whether WRITE_SECURE_SETTINGS is granted. Re-checked on every resume (the grant happens outside the app). */
+    var canApply by mutableStateOf(SystemTheme.hasPermission(app))
+        private set
+
+    /** One-shot message for the snackbar; cleared once shown. */
+    var message by mutableStateOf<String?>(null)
+        private set
+
+    fun refreshPermission() {
+        canApply = SystemTheme.hasPermission(getApplication())
+    }
+
+    fun applyToSystem() {
+        SystemTheme.apply(getApplication(), config.seed, config.style)
+            .onSuccess { message = "Applied. The system is recoloring now." }
+            .onFailure { message = "Couldn't apply: ${it.message}" }
+        refreshPermission()
+    }
+
+    fun resetToWallpaper() {
+        SystemTheme.resetToWallpaper(getApplication())
+            .onSuccess { message = "System colors follow your wallpaper again." }
+            .onFailure { message = "Couldn't reset: ${it.message}" }
+        refreshPermission()
+    }
+
+    fun messageShown() {
+        message = null
     }
 }

@@ -2,7 +2,7 @@
 
 Customize Material You colors (accent, background saturation and more) on Android 12+.
 
-**Status:** color editor with live preview (seed color, palette style, background saturation, light/dark). Applying to the system comes next.
+**Status:** color editor with live preview, plus **Apply to system** (accent color + palette style) and **Use wallpaper** to go back. Background saturation and dark preview are preview-only for now.
 
 ## Stack
 

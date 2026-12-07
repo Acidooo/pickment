@@ -1,6 +1,6 @@
 // Single source of truth for the version: shown in the app and used in every APK file name.
-val appVersionName = "0.2.0"
-val appVersionCode = 2
+val appVersionName = "0.3.0"
+val appVersionCode = 3
 
 plugins {
     alias(libs.plugins.android.application)
