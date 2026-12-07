@@ -2,11 +2,11 @@
 
 Customize Material You colors (accent, background saturation and more) on Android 12+.
 
-**Status:** early scaffold. The app currently shows your device's live dynamic palette.
+**Status:** color editor with live preview (seed color, palette style, background saturation, light/dark). Applying to the system comes next.
 
 ## Stack
 
-Kotlin, Jetpack Compose, Material 3 (dynamic color), single module, minSdk 31.
+Kotlin, Jetpack Compose, Material 3, [material-color-utilities](https://github.com/jordond/MaterialKolor) for scheme generation, single module, minSdk 31.
 
 ## Build
 
