@@ -6,8 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to attach the APK to
+        description: Release tag (created as a pre-release if missing)
         required: true
+        default: v0.1.0
 
 permissions:
   contents: write
@@ -20,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ github.event.release.tag_name || github.ref }}
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -32,4 +33,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/debug/app-debug.apk "pickment-${TAG}-debug.apk"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --prerelease \
+              --title "Pickment $TAG" --notes-file .github/release-notes.md
+          fi
           gh release upload "$TAG" "pickment-${TAG}-debug.apk" --clobber
