@@ -8,7 +8,7 @@ on:
       tag:
         description: Release tag (created as a pre-release if missing)
         required: true
-        default: v0.1.0
+        default: v0.2.0
 
 permissions:
   contents: write
@@ -32,9 +32,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk "pickment-${TAG}-debug.apk"
+          apk=$(ls app/build/outputs/apk/debug/pickment-v*-debug.apk)
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --target "$GITHUB_SHA" --prerelease \
               --title "Pickment $TAG" --notes-file .github/release-notes.md
           fi
-          gh release upload "$TAG" "pickment-${TAG}-debug.apk" --clobber
+          gh release upload "$TAG" "$apk" --clobber

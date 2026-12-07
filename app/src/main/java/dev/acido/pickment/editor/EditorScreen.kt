@@ -63,7 +63,16 @@ fun EditorScreen(vm: EditorViewModel) {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Pickment") },
+                    title = {
+                        Column {
+                            Text("Pickment")
+                            Text(
+                                vm.versionLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    },
                     actions = { TextButton(onClick = vm::reset) { Text("Reset") } },
                 )
             },

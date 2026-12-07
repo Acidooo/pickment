@@ -1,3 +1,7 @@
+// Single source of truth for the version: shown in the app and used in every APK file name.
+val appVersionName = "0.2.0"
+val appVersionCode = 2
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -13,8 +17,8 @@ android {
         applicationId = "dev.acido.pickment"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
 
     buildTypes {
@@ -33,6 +37,11 @@ android {
     buildFeatures {
         compose = true
     }
+}
+
+// APKs come out as pickment-v<version>-<buildType>.apk, e.g. pickment-v0.2.0-debug.apk
+base {
+    archivesName = "pickment-v$appVersionName"
 }
 
 dependencies {

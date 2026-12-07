@@ -1,8 +1,8 @@
-First scaffold build.
+Pickment 0.2.0: color editor with live preview.
 
-- Kotlin + Jetpack Compose + Material 3 (dynamic color), Android 12+
-- Main screen shows your device's current Material You palette and app color roles
-- Declares `WRITE_SECURE_SETTINGS` for upcoming system color changes. Grant once with:
-  `adb shell pm grant dev.acido.pickment android.permission.WRITE_SECURE_SETTINGS`
+- Pick an accent color with a hue slider or swatches (first swatch is your current wallpaper color)
+- All 8 Android palette styles, background saturation, light/dark preview
+- Live Material 3 preview of buttons, cards, chips, switches and the generated tonal palettes
+- Version number shown in the app's top bar
 
-Debug-signed APK.
+Nothing is applied to the system yet. Debug-signed APK.

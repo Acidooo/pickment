@@ -14,6 +14,10 @@ import dev.acido.pickment.color.generateColors
 
 class EditorViewModel(app: Application) : AndroidViewModel(app) {
 
+    /** e.g. "v0.2.0 (2)", read from the installed package so it always matches the APK. */
+    val versionLabel: String = app.packageManager.getPackageInfo(app.packageName, 0)
+        .let { "v${it.versionName} (${it.longVersionCode})" }
+
     /** The device's current Material You seed, approximated by its accent1 tone 50. */
     val systemSeed: Int = app.getColor(android.R.color.system_accent1_500)
 
