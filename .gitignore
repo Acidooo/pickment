@@ -13,3 +13,5 @@
 *.aab
 *.jks
 *.keystore
+# Shared debug key so every CI build can update the previous one (public on purpose, debug only)
+!/app/pickment-debug.keystore

@@ -1,6 +1,6 @@
 // Single source of truth for the version: shown in the app and used in every APK file name.
-val appVersionName = "0.3.0"
-val appVersionCode = 3
+val appVersionName = "0.3.1"
+val appVersionCode = 4
 
 plugins {
     alias(libs.plugins.android.application)
@@ -19,6 +19,18 @@ android {
         targetSdk = 37
         versionCode = appVersionCode
         versionName = appVersionName
+    }
+
+    // One fixed, committed debug key: without it every CI run makes a new random key and
+    // Android refuses to install a new APK over the previous one ("App not installed").
+    // Debug-only and public on purpose; a real release key would live in a repo secret.
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("pickment-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {
