@@ -1,0 +1,25 @@
+# Pickment
+
+Customize Material You colors (accent, background saturation and more) on Android 12+.
+
+**Status:** early scaffold. The app currently shows your device's live dynamic palette.
+
+## Stack
+
+Kotlin, Jetpack Compose, Material 3 (dynamic color), single module, minSdk 31.
+
+## Build
+
+```sh
+./gradlew assembleDebug
+```
+
+The APK lands in `app/build/outputs/apk/debug/`. Requires JDK 17+ and the Android SDK.
+
+## Permission (one-time)
+
+Applying system colors needs `WRITE_SECURE_SETTINGS`, granted once over ADB:
+
+```sh
+adb shell pm grant dev.acido.pickment android.permission.WRITE_SECURE_SETTINGS
+```
